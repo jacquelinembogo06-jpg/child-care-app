@@ -1,0 +1,297 @@
+// Change between sections
+function showSection(sectionId) {
+
+    let sections = document.querySelectorAll(".section");
+
+    sections.forEach(function(section) {
+        section.classList.remove("active");
+    });
+
+    document.getElementById(sectionId).classList.add("active");
+}
+
+
+// Save Child Profile
+function saveProfile() {
+
+    let name = document.getElementById("childName").value;
+    let dob = document.getElementById("dob").value;
+    let gender = document.getElementById("gender").value;
+
+    if (name === "" || dob === "" || gender === "") {
+        alert("Please fill all child information.");
+        return;
+    }
+
+    localStorage.setItem("childName", name);
+    localStorage.setItem("dob", dob);
+    localStorage.setItem("gender", gender);
+
+    document.getElementById("profileResult").innerHTML =
+        "<h3>Profile Saved Successfully ✅</h3>" +
+        "<p>Name: " + name + "</p>" +
+        "<p>Date of Birth: " + dob + "</p>" +
+        "<p>Gender: " + gender + "</p>";
+}
+
+
+// Save Meal
+function saveMeal() {
+
+    let meal = document.getElementById("meal").value;
+    let time = document.getElementById("mealTime").value;
+
+    if (meal === "" || time === "") {
+        alert("Please enter meal and time.");
+        return;
+    }
+
+    let meals = JSON.parse(localStorage.getItem("meals")) || [];
+
+    meals.push({
+        meal: meal,
+        time: time
+    });
+
+    localStorage.setItem("meals", JSON.stringify(meals));
+
+    displayMeals();
+
+    document.getElementById("meal").value = "";
+    document.getElementById("mealTime").value = "";
+}
+
+
+// Display Meals
+function displayMeals() {
+
+    let meals = JSON.parse(localStorage.getItem("meals")) || [];
+
+    let list = document.getElementById("mealList");
+
+    list.innerHTML = "";
+
+    meals.forEach(function(item) {
+
+        let li = document.createElement("li");
+
+        li.textContent =
+            item.time + " - " + item.meal;
+
+        list.appendChild(li);
+    });
+}
+
+
+// Save Sleep
+function saveSleep() {
+
+    let start = document.getElementById("sleepStart").value;
+    let end = document.getElementById("sleepEnd").value;
+
+    if (start === "" || end === "") {
+        alert("Please enter sleeping and wake-up time.");
+        return;
+    }
+
+    localStorage.setItem("sleepStart", start);
+    localStorage.setItem("sleepEnd", end);
+
+    document.getElementById("sleepResult").innerHTML =
+        "<h3>Sleep Record Saved ✅</h3>" +
+        "<p>Sleep: " + start + "</p>" +
+        "<p>Wake up: " + end + "</p>";
+}
+
+
+// Save Vaccination
+function saveVaccine() {
+
+    let vaccine = document.getElementById("vaccine").value;
+    let date = document.getElementById("vaccineDate").value;
+
+    if (vaccine === "" || date === "") {
+        alert("Please enter vaccine and date.");
+        return;
+    }
+
+    let vaccines =
+        JSON.parse(localStorage.getItem("vaccines")) || [];
+
+    vaccines.push({
+        vaccine: vaccine,
+        date: date
+    });
+
+    localStorage.setItem(
+        "vaccines",
+        JSON.stringify(vaccines)
+    );
+
+    displayVaccines();
+
+    document.getElementById("vaccine").value = "";
+    document.getElementById("vaccineDate").value = "";
+}
+
+
+// Display Vaccination
+function displayVaccines() {
+
+    let vaccines =
+        JSON.parse(localStorage.getItem("vaccines")) || [];
+
+    let list = document.getElementById("vaccineList");
+
+    list.innerHTML = "";
+
+    vaccines.forEach(function(item) {
+
+        let li = document.createElement("li");
+
+        li.textContent =
+            item.date + " - " + item.vaccine;
+
+        list.appendChild(li);
+    });
+}
+
+
+// Save Note
+function saveNote() {
+
+    let note = document.getElementById("note").value;
+
+    if (note.trim() === "") {
+        alert("Please write a note.");
+        return;
+    }
+
+    localStorage.setItem("childNote", note);
+
+    document.getElementById("noteResult").innerHTML =
+        "<h3>Note Saved Successfully ✅</h3>" +
+        "<p>" + note + "</p>";
+
+    document.getElementById("note").value = "";
+}
+
+
+// Load saved information when website opens
+window.onload = function() {
+
+    displayMeals();
+    displayVaccines();
+
+    let savedName = localStorage.getItem("childName");
+    let savedDob = localStorage.getItem("dob");
+    let savedGender = localStorage.getItem("gender");
+
+    if (savedName) {
+        document.getElementById("childName").value = savedName;
+        document.getElementById("dob").value = savedDob;
+        document.getElementById("gender").value = savedGender;
+    }
+};
+
+// Save Development Record
+function saveDevelopment() {
+
+    let activity =
+        document.getElementById("developmentActivity").value;
+
+    let category =
+        document.getElementById("developmentCategory").value;
+
+    let date =
+        document.getElementById("developmentDate").value;
+
+    let note =
+        document.getElementById("developmentNote").value;
+
+    if (
+        activity === "" ||
+        category === "" ||
+        date === ""
+    ) {
+        alert("Please fill in the required information.");
+        return;
+    }
+
+    let records =
+        JSON.parse(
+            localStorage.getItem("developmentRecords")
+        ) || [];
+
+    records.push({
+        activity: activity,
+        category: category,
+        date: date,
+        note: note
+    });
+
+    localStorage.setItem(
+        "developmentRecords",
+        JSON.stringify(records)
+    );
+
+    displayDevelopment();
+
+    document.getElementById("developmentActivity").value = "";
+    document.getElementById("developmentCategory").value = "";
+    document.getElementById("developmentDate").value = "";
+    document.getElementById("developmentNote").value = "";
+
+    alert("Development record saved successfully!");
+}
+
+
+// Display Development Records
+function displayDevelopment() {
+
+    let records =
+        JSON.parse(
+            localStorage.getItem("developmentRecords")
+        ) || [];
+
+    let list =
+        document.getElementById("developmentList");
+
+    list.innerHTML = "";
+
+    records.forEach(function(record) {
+
+        let li = document.createElement("li");
+
+        li.innerHTML =
+            "<strong>" + record.activity + "</strong>" +
+            " - " + record.category +
+            " - " + record.date +
+            "<br>" +
+            record.note;
+
+        list.appendChild(li);
+    });
+}
+
+displayDevelopment();
+if ("serviceWorker" in navigator) {
+
+    window.addEventListener("load", function() {
+
+        navigator.serviceWorker.register(
+            "service-worker.js"
+        )
+        .then(function() {
+            console.log("Service Worker registered successfully.");
+        })
+        .catch(function(error) {
+            console.log(
+                "Service Worker registration failed:",
+                error
+            );
+        });
+
+    });
+
+}

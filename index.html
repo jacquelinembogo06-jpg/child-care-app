@@ -1,0 +1,280 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Child Care App</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="style.css">
+    <link rel="manifest" href="manifest.json">
+<meta name="theme-color" content="#4f46e5">
+    <link rel="script"href="script.je">
+</head>
+
+<body>
+
+<header>
+    <h1>👶 Child Care App</h1>
+    <p>Child Care & Development Management System</p>
+</header>
+
+<nav>
+    <button onclick="showSection('home')">Home</button>
+    <button onclick="showSection('profile')">Child Profile</button>
+    <button onclick="showSection('meals')">Meals</button>
+    <button onclick="showSection('sleep')">Sleep</button>
+    <button onclick="showSection('vaccination')">Vaccination</button>
+    <button onclick="showSection('notes')">Notes</button>
+</nav>
+
+<main>
+
+    <!-- HOME -->
+    <section id="home" class="section active">
+        <h2>Welcome 👋</h2>
+        <p>Welcome to the Child Care Management System.</p>
+
+        <div class="cards">
+            <div class="card">
+                <h3>👶 Child Profile</h3>
+                <p>Manage child information.</p>
+            </div>
+
+            <div class="card">
+                <h3>🍎 Meals</h3>
+                <p>Record meals and feeding activities.</p>
+            </div>
+
+            <div class="card">
+                <h3>😴 Sleep</h3>
+                <p>Record sleeping time.</p>
+            </div>
+
+            <div class="card">
+                <h3>💉 Vaccination</h3>
+                <p>Keep vaccination records.</p>
+            </div>
+        </div>
+    </section>
+
+
+    <!-- CHILD PROFILE -->
+  <section id="home" class="section active">
+
+    <div class="welcome">
+        <h2>Welcome to Child Care App 👶</h2>
+
+        <p>
+            Discover the best ways to raise and care for your child.
+        </p>
+
+        <p>
+            Keep track of your child's daily activities,
+            health records, meals, sleep and development.
+        </p>
+    </div>
+
+    <h2>Child Care Dashboard</h2>
+
+    <div class="dashboard">
+
+        <div class="dashboard-card">
+            <h3>👶</h3>
+            <h3>Child Profile</h3>
+            <p>Manage your child's personal information.</p>
+            <button onclick="showSection('profile')">
+                View Profile
+            </button>
+        </div>
+
+        <div class="dashboard-card">
+            <h3>🍎</h3>
+            <h3>Meals</h3>
+            <p>Record your child's meals and feeding activities.</p>
+            <button onclick="showSection('meals')">
+                Manage Meals
+            </button>
+        </div>
+
+        <div class="dashboard-card">
+            <h3>😴</h3>
+            <h3>Sleep</h3>
+            <p>Keep track of sleeping and waking times.</p>
+            <button onclick="showSection('sleep')">
+                View Sleep
+            </button>
+        </div>
+
+        <div class="dashboard-card">
+            <h3>💉</h3>
+            <h3>Vaccination</h3>
+            <p>Keep important vaccination records.</p>
+            <button onclick="showSection('vaccination')">
+                View Vaccines
+            </button>
+        </div>
+
+        <div class="dashboard-card">
+            <h3>📝</h3>
+            <h3>Notes</h3>
+            <p>Write and save important notes.</p>
+            <button onclick="showSection('notes')">
+                Add Notes
+            </button>
+        </div>
+
+        <div class="dashboard-card">
+            <h3>📊</h3>
+            <h3>Development</h3>
+            <p>Monitor important developmental activities.</p>
+            <button onclick="showSection('development')">
+                View Development
+            </button>
+        </div>
+
+    </div>
+
+</section>
+  <section id="profile" class="section">
+        <h2>👶 Child Profile</h2>
+
+        <label>Child Name:</label>
+        <input type="text" id="childName" placeholder="Enter child's name">
+
+        <label>Date of Birth:</label>
+        <input type="date" id="dob">
+
+        <label>Gender:</label>
+        <select id="gender">
+            <option value="">Select Gender</option>
+            <option>Male</option>
+            <option>Female</option>
+        </select>
+
+        <button class="save" onclick="saveProfile()">Save Profile</button>
+
+        <div id="profileResult"></div>
+    </section>
+
+
+    <!-- MEALS -->
+    <section id="meals" class="section">
+        <h2>🍎 Meals Record</h2>
+
+        <label>Meal:</label>
+        <input type="text" id="meal" placeholder="e.g. Rice and vegetables">
+
+        <label>Time:</label>
+        <input type="time" id="mealTime">
+
+        <button class="save" onclick="saveMeal()">Add Meal</button>
+
+        <ul id="mealList"></ul>
+        <updateSummary></updateSummary>
+    </section>
+
+
+    <!-- SLEEP -->
+    <section id="sleep" class="section">
+        <h2>😴 Sleep Record</h2>
+
+        <label>Sleeping Time:</label>
+        <input type="time" id="sleepStart">
+
+        <label>Wake-up Time:</label>
+        <input type="time" id="sleepEnd">
+
+        <button class="save" onclick="saveSleep()">Save Sleep Record</button>
+
+        <div id="sleepResult"></div>
+        updateSummary{}
+    </section>
+
+
+    <!-- VACCINATION -->
+    <section id="vaccination" class="section">
+        <h2>💉 Vaccination Record</h2>
+
+        <label>Vaccine Name:</label>
+        <input type="text" id="vaccine" placeholder="Enter vaccine name">
+
+        <label>Date:</label>
+        <input type="date" id="vaccineDate">
+
+        <button class="save" onclick="saveVaccine()">Add Vaccine</button>
+
+        <ul id="vaccineList"></ul>
+        updateSummary{}
+    </section>
+
+
+    <!-- NOTES -->
+    <section id="notes" class="section">
+        <h2>📝 Child Notes</h2>
+
+        <textarea id="note"
+            placeholder="Write notes about the child's activities or development...">
+        </textarea>
+
+        <button class="save" onclick="saveNote()">Save Note</button>
+
+        <div id="noteResult"></div>
+    </section>
+    <!-- DEVELOPMENT -->
+<section id="development" class="section">
+
+    <h2>📊 Child Development</h2>
+
+    <p>
+        Track your child's learning, communication,
+        social skills and daily activities.
+    </p>
+
+    <label>Activity:</label>
+    <input
+        type="text"
+        id="developmentActivity"
+        placeholder="e.g. Reading, Drawing, Walking"
+    >
+
+    <label>Category:</label>
+    <select id="developmentCategory">
+        <option value="">Select Category</option>
+        <option>Learning</option>
+        <option>Communication</option>
+        <option>Social Skills</option>
+        <option>Physical Activity</option>
+        <option>Creativity</option>
+        <option>Daily Activity</option>
+    </select>
+
+    <label>Date:</label>
+    <input type="date" id="developmentDate">
+
+    <label>Notes:</label>
+    <textarea
+        id="developmentNote"
+        placeholder="Write a short note about the activity...">
+    </textarea>
+
+    <button class="save" onclick="saveDevelopment()">
+        Add Development Record
+    </button>
+
+    <h3>Development Records</h3>
+
+    <ul id="developmentList"></ul>
+    updateSummary{}
+
+</section>
+
+</main>
+
+<footer>
+    <p>© 2026 Child Care App</p>
+</footer>
+
+<script src="script.js"></script>
+
+</body>
+</html>
